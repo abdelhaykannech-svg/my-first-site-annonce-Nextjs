@@ -1,0 +1,24 @@
+import DetailsAnnonceCard from '../../components/DetailsAnnonceCard/DetailsAnnonceCard';
+
+export default async function Page({ params }) {
+  const { id } = await params;
+
+  // On appelle la nouvelle route API
+  // Note: Utilisez une URL absolue en développement
+  const res = await fetch(`http://localhost:3000/api/annonces/${id}`, {
+    cache: 'no-store' // Pour toujours avoir les données fraîches en 2025
+  });
+
+  if (!res.ok) {
+    return <div className="text-center py-20 text-red-500 font-bold">Erreur : Annonce introuvable.</div>;
+  }
+
+  const annonce = await res.json();
+
+  return (
+    <div className="container mx-auto py-10">
+      {/* On passe l'objet annonce récupéré de l'API au composant de détails */}
+      <DetailsAnnonceCard annonce={annonce} />
+    </div>
+  );
+}
