@@ -29,7 +29,7 @@ export default function Home() {
 
               {/* Bouton Publier (Couleur Secondaire) */}
               <Link
-                href="/publier"
+                href="/Publier"
                 className="block w-full rounded bg-secondary px-12 py-3 text-sm font-medium text-white shadow hover:bg-opacity-90 focus:outline-none focus:ring active:bg-rose-700 sm:w-auto"
               >
                 Publier
