@@ -1,4 +1,4 @@
-import DetailsAnnonceCard from '../../components/DetailsAnnonceCard/DetailsAnnonceCard';
+/*import DetailsAnnonceCard from '../../components/DetailsAnnonceCard/DetailsAnnonceCard';
 
 export default async function Page({ params }) {
   const { id } = await params;
@@ -17,7 +17,31 @@ export default async function Page({ params }) {
 
   return (
     <div className="container mx-auto py-10">
-      {/* On passe l'objet annonce récupéré de l'API au composant de détails */}
+      {/* On passe l'objet annonce récupéré de l'API au composant de détails *///}
+ /*     <DetailsAnnonceCard annonce={annonce} />
+    </div>
+  );
+}*/
+
+//autre methode pourvercel deploiment
+// ✅ Importez directement vos données depuis le fichier source
+import { annonces } from '../../api/annonces/[id]/route'; // Ajustez le chemin si nécessaire
+import DetailsAnnonceCard from '../../components/DetailsAnnonceCard/DetailsAnnonceCard';
+
+export default async function Page({ params }) {
+  // ✅ En Next.js 15, 'params' DOIT être attendu avec await
+  const resolvedParams = await params;
+  const id = resolvedParams.id;
+
+  // ✅ Accès direct aux données (pas de fetch vers localhost)
+  const annonce = annonces.find((a) => a.id === parseInt(id));
+
+  if (!annonce) {
+    return <div className="p-10 text-center text-red-500">Annonce non trouvée.</div>;
+  }
+
+  return (
+    <div className="container mx-auto py-10">
       <DetailsAnnonceCard annonce={annonce} />
     </div>
   );
